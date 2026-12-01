@@ -4,6 +4,7 @@ DEV was picked by hand to cover every kind of trouble in the data at least once,
 changes are tested against the cases that matter. TEST is everything else and is only scored, never read while tuning.
 """
 
+from evals.gold import GOLD_HELD_OUT
 from summarizer.data import load_companies
 
 DEV = [
@@ -34,4 +35,6 @@ def companies_in(split: str) -> list[str]:
         return TEST
     if split == "all":
         return DEV + TEST
+    if split == "held-out":
+        return [reg for reg in TEST if reg in GOLD_HELD_OUT]
     return split.split(",")

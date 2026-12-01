@@ -21,6 +21,11 @@ load_dotenv(ROOT / ".env")
 DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 MIN_SECONDS_BETWEEN_CALLS = float(os.environ.get("GEMINI_MIN_INTERVAL", "6.5"))  # free tiers allow ~10 requests/minute
 
+
+class DailyQuotaError(Exception):
+    """The free tier's requests-per-day limit is used up; retrying before it resets only wastes time."""
+
+
 _client: genai.Client | None = None
 _last_call = 0.0
 
@@ -31,7 +36,8 @@ def _get_client() -> genai.Client:
         key = os.environ.get("GEMINI_API_KEY")
         if not key:
             raise SystemExit("Set GEMINI_API_KEY in .env (see .env.example).")
-        _client = genai.Client(api_key=key)
+        # v1beta is the API version that accepts thinking settings; the timeout turns a stuck call into a retryable 504.
+        _client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta", timeout=120_000))
     return _client
 
 
@@ -51,27 +57,36 @@ def complete(
     model: str = DEFAULT_MODEL,
     temperature: float = 0.2,
     thinking_budget: int | None = 0,
-) -> dict[str, Any]:
+    json_schema: dict[str, Any] | None = None,
+    cached_only: bool = False,
+) -> dict[str, Any] | None:
     """Return the saved response for this exact request if there is one, otherwise call the model and save it.
 
     `tag` names the file (for example "v1-facts/SYN-000029"); the hash of the request makes a changed prompt or model
-    a new call rather than a stale cache hit.
+    a new call rather than a stale cache hit. With `cached_only`, a request that was never made returns None.
     """
-    request = {
+    request: dict[str, Any] = {
         "model": model,
         "system": system,
         "prompt": prompt,
         "temperature": temperature,
         "thinkingBudget": thinking_budget,
     }
+    if json_schema is not None:
+        request["jsonSchema"] = json_schema
     digest = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()[:12]
     path = RESPONSES_DIR / f"{tag}-{digest}.json"
     if path.is_file():
         return {**json.loads(path.read_text(encoding="utf-8")), "cached": True}
+    if cached_only:
+        return None
 
     config = types.GenerateContentConfig(system_instruction=system, temperature=temperature, seed=0)
     if thinking_budget is not None:
         config.thinking_config = types.ThinkingConfig(thinking_budget=thinking_budget)
+    if json_schema is not None:
+        config.response_mime_type = "application/json"
+        config.response_json_schema = json_schema
     response = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         _wait_for_rate_limit()
@@ -79,6 +94,8 @@ def complete(
             response = _get_client().models.generate_content(model=model, contents=prompt, config=config)
             break
         except errors.APIError as error:
+            if error.code == 429 and "PerDay" in str(error):
+                raise DailyQuotaError(str(error)) from error
             if error.code not in RETRYABLE or attempt == MAX_ATTEMPTS:
                 raise
             backoff = min(90, 10 * 2 ** (attempt - 1))

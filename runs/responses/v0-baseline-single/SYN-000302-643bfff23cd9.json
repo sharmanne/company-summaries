@@ -1,0 +1,20 @@
+{
+  "tag": "v0-baseline/SYN-000302",
+  "request": {
+    "model": "gemini-2.5-flash",
+    "system": "You summarise company records for a team that vets companies before picking them as suppliers or project partners. Write a short summary in Markdown that helps them decide whether the company is worth a closer look.",
+    "prompt": "Company record (JSON), as of 31 December 2025:\n\n{\"registrationNumber\": \"SYN-000302\", \"profile\": {\"companyName\": \"Global Pacific Perunding Sdn. Bhd.\", \"status\": \"Active\", \"companyType\": \"Private limited company\", \"incorporationDate\": \"2014-01-15\", \"industry\": \"Professional Services\", \"state\": \"Perak\", \"natureOfBusiness\": \"Management consulting for SMEs\", \"shareCapital\": 500000, \"formerNames\": []}, \"relationships\": {\"directors\": [{\"name\": \"Director 1\", \"designation\": \"Managing Director\", \"appointedOn\": \"2021-04-15\"}, {\"name\": \"Director 2\", \"designation\": \"Director\", \"appointedOn\": \"2024-05-01\"}, {\"name\": \"Director 3\", \"designation\": \"Executive Director\", \"appointedOn\": \"2018-03-25\"}], \"shareholders\": [{\"type\": \"individual\", \"name\": \"Director 1\", \"percentage\": 11.54}, {\"type\": \"individual\", \"name\": \"Director 3\", \"percentage\": 29.76}, {\"type\": \"individual\", \"name\": \"Director 2\", \"percentage\": 58.7}]}, \"financials\": {\"years\": []}, \"litigation\": {\"cases\": []}}",
+    "temperature": 0.2,
+    "thinkingBudget": 0
+  },
+  "text": "## Global Pacific Perunding Sdn. Bhd.\n\n**Registration Number:** SYN-000302\n**Status:** Active\n**Company Type:** Private limited company\n**Incorporation Date:** 15 January 2014 (11 years old)\n**Industry:** Professional Services\n**Nature of Business:** Management consulting for SMEs\n**State:** Perak\n**Share Capital:** MYR 500,000\n\n**Key Highlights:**\n\n*   **Established and Active:** The company has been active for 11 years, indicating a degree of stability and experience in the market.\n*   **Clear Business Focus:** Specialises in management consulting for SMEs, suggesting a defined target market and expertise.\n*   **Director-Owned:** The three directors collectively own 100% of the company shares, indicating strong internal control and alignment of interests. Director 2 holds a majority stake (58.7%).\n*   **No Reported Financials or Litigation:** As of the record date, there are no reported financial statements or litigation cases, which could be a point for further inquiry.\n\n**Recommendation:**\n\nGlobal Pacific Perunding Sdn. Bhd. appears to be a stable, established, and director-owned company with a clear business focus. The absence of reported financials and litigation might warrant further investigation to gain a complete picture of its operational health and risk profile. **Worth a closer look, with a focus on obtaining financial statements and confirming the absence of any undisclosed legal issues.**",
+  "finishReason": "FinishReason.STOP",
+  "usage": {
+    "promptTokens": 359,
+    "outputTokens": 311,
+    "thinkingTokens": null,
+    "totalTokens": 670
+  },
+  "modelVersion": "gemini-2.5-flash",
+  "createdAt": "2026-11-27T08:41:51+00:00"
+}

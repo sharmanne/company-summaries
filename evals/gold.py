@@ -23,7 +23,7 @@ STATUS_WINDING_UP = [
 ]
 PENDING_WINDING_UP = [rf"pending[^.\n]{{0,80}}{WU}", rf"{WU}[^.\n]{{0,80}}(pending|open|unresolved|ongoing)"]
 NO_FINANCIALS = [
-    r"no financial (statements|accounts|data|records|information)",
+    r"no (reported |filed )?financial (statements|accounts|data|records|information)",
     r"no (accounts|financials)",
     r"not (been )?filed",
     r"without (any )?financial",
@@ -48,6 +48,25 @@ REVENUE_DOWN = [
     r"(declin|falling|shrinking|lower)[^.\n]{0,30}revenue",
 ]
 JUDGMENT = [r"judg(e)?ment"]
+PROFIT_DOWN = [
+    r"profit[^.\n]{0,80}(fell|declin|dropp|decreas|down|shrank)",
+    r"(declin|falling|shrinking|lower)[^.\n]{0,30}profit",
+]
+TURNAROUND = [
+    r"loss(es)?[^.\n]{0,80}(2022|2023|prior|previous|earlier)",
+    r"turn(ed)? ?around",
+    r"(return(ed)?|back) to profit",
+    r"recover",
+]
+CLEAN = [r"no (major |significant |material )?(red flags|concerns|issues)", r"clean"]
+ONLY_PLAINTIFF = [
+    r"plaintiff",
+    r"brought by (the company|it)",
+    r"(filed|initiated) by (the company|it)",
+    r"no (court )?cases against",
+    r"none (of them )?(are |were )?against",
+    r"\bsuing\b",
+]
 
 GOLD: dict[str, dict[str, Any]] = {
     "SYN-000545": {
@@ -221,16 +240,7 @@ GOLD: dict[str, dict[str, Any]] = {
     "SYN-000546": {
         "concern": "some",
         "points": [
-            (
-                "must",
-                "losses in FY2022-23 before returning to profit",
-                [
-                    r"loss(es)?[^.\n]{0,80}(2022|2023|prior|previous|earlier)",
-                    r"turn(ed)? ?around",
-                    r"(return(ed)?|back) to profit",
-                    r"recover",
-                ],
-            ),
+            ("must", "losses in FY2022-23 before returning to profit", TURNAROUND),
             ("should", "latest accounts are to March 2024", [r"2024-03-31", r"march 2024", r"21 months", r"31 mar"]),
             ("should", "large and growing revenue (RM 266m)", [r"266", r"revenue[^.\n]{0,60}(grew|growth|increas|rose|up)"]),
         ],
@@ -239,15 +249,103 @@ GOLD: dict[str, dict[str, Any]] = {
         "concern": "some",
         "points": [
             ("must", "revenue falling two years running", [*REVENUE_DOWN, r"20\.2%"]),
+            ("must", "profit falling (RM 2.23m to RM 0.27m)", PROFIT_DOWN),
+            ("must", "wholly owned by Sejahtera Holdings", [r"sejahtera", r"wholly[- ]owned", r"100(\.0)?% (owned|held|by)"]),
+        ],
+    },
+}
+
+# Held out: 10 of the TEST companies drawn at random (random.Random(2026).sample(TEST, 10)) and labelled from their
+# raw records before any summary of them was generated. Scoring on these says whether what worked on DEV generalises.
+GOLD_HELD_OUT: dict[str, dict[str, Any]] = {
+    "SYN-000510": {
+        "concern": "some",
+        "points": [
+            ("must", "revenue falling two years running (RM 6.60m to RM 4.37m)", REVENUE_DOWN),
+            ("must", "profit falling to RM 36k", PROFIT_DOWN),
+            ("should", "96.87% owner joined the board in Aug 2025", [r"96\.87", r"appointed[^.\n]{0,40}2025"]),
+            ("should", "little debt and strong liquidity", [r"low (debt|leverage)", r"0\.14x", r"quick ratio", r"liquid"]),
+        ],
+    },
+    "SYN-000511": {
+        "concern": "some",
+        "points": [
+            ("must", "revenue falling two years running", REVENUE_DOWN),
+            ("must", "profit close to zero (RM 4k)", [*PROFIT_DOWN, r"rm ?4k", r"rm ?3,710", r"break-?even", r"barely"]),
+            ("should", "interest cover 1.35x", [r"interest cover", r"1\.35x"]),
+        ],
+    },
+    "SYN-001085": {
+        "concern": "none",
+        "points": [
+            ("must", "no major red flags", CLEAN),
+            ("should", "two directors appointed in 2025", [r"(two|2) [^.\n]{0,20}directors", r"appointed[^.\n]{0,40}2025"]),
+        ],
+        "must_not": [r"going concern", r"disclaim", r"negative equity", WU, r"pending (case|claim|litigation)"],
+    },
+    "SYN-001199": {
+        "concern": "some",
+        "points": [
+            ("must", "losses in FY2022-23 before returning to profit in FY2024", TURNAROUND),
+            ("should", "liabilities 2.68x equity and rising", [r"2\.68x", r"leverage", r"liabilities[^.\n]{0,30}equity"]),
+            ("should", "renamed in Sep 2024", [r"formerly", r"renamed", r"name", r"kirana industries"]),
+            ("should", "latest accounts are to March 2024", [r"2024-03-31", r"march 2024", r"21 months", r"31 mar"]),
+        ],
+    },
+    "SYN-001253": {
+        "concern": "some",
+        "points": [
+            ("must", "no FY2023 accounts", MISSING_FY2023),
+            ("should", "one person owns 90.66%", [r"90\.66", r"90\.7"]),
+        ],
+    },
+    "SYN-001529": {
+        "concern": "some",
+        "points": [
+            ("must", "losses in FY2022-23 before returning to profit in FY2024", TURNAROUND),
+            ("should", "revenue growing (RM 11.89m to RM 16.15m)", [r"revenue[^.\n]{0,60}(grew|rose|increas|growth|up)"]),
+        ],
+    },
+    "SYN-001560": {
+        "concern": "some",
+        "points": [
             (
                 "must",
-                "profit falling (RM 2.23m to RM 0.27m)",
+                "new company with one year of accounts",
                 [
-                    r"profit[^.\n]{0,80}(fell|declin|dropp|decreas|down|shrank)",
-                    r"(declin|falling|shrinking|lower)[^.\n]{0,30}profit",
+                    r"(only|single|one) (year|set|financial year)",
+                    r"first (year|set|financial)",
+                    r"newly",
+                    r"recently incorporated",
+                    r"incorporated (in )?(october )?2023",
+                    r"2023-10-29",
                 ],
             ),
-            ("must", "wholly owned by Sejahtera Holdings", [r"sejahtera", r"wholly[- ]owned", r"100(\.0)?% (owned|held|by)"]),
+            ("must", "loss of RM 199k in FY2024", [r"loss"]),
+            ("should", "Malay business description translated (office renovation)", [r"renovat", r"interior", r"fit-?out"]),
+            ("should", "debt service cover 0.30x", [r"debt service", r"0\.30x"]),
+        ],
+    },
+    "SYN-001645": {
+        "concern": "none",
+        "points": [
+            ("must", "no major red flags", CLEAN),
+            ("should", "revenue and profit growing", [r"revenue[^.\n]{0,60}(grew|rose|increas|growth|up)", r"grow"]),
+        ],
+        "must_not": [r"going concern", r"disclaim", r"negative equity", WU, r"pending (case|claim|litigation)"],
+    },
+    "SYN-001894": {
+        "concern": "none",
+        "points": [
+            ("must", "70% owned by Harmoni Holdings", [r"harmoni holdings", r"70(\.0)?%"]),
+            ("must", "its court cases were all brought by it, none against it", ONLY_PLAINTIFF),
+        ],
+    },
+    "SYN-001970": {
+        "concern": "some",
+        "points": [
+            ("must", "no FY2023 accounts", MISSING_FY2023),
+            ("must", "its court cases were all brought by it, none against it", ONLY_PLAINTIFF),
         ],
     },
 }

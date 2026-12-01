@@ -21,6 +21,10 @@ REVENUE_DROP_MAX = -0.20  # revenue down more than 20% on the previous filed yea
 PENDING_CLAIMS_SHARE_OF_EQUITY = 0.25  # pending claims against the company worth a quarter of its equity or more
 RECENT_MONTHS = 24  # name changes within two years are worth a question
 STALE_ACCOUNTS_MONTHS = 18  # latest accounts older than this at the record date may mean late filing
+# Added in v2, after the DEV gold labels showed the rules above only look at the latest year.
+PROFIT_DROP_MIN = 0.50  # profit still positive but down by half or more over the filed years
+EQUITY_DROP_MIN = 0.20  # equity down a fifth or more over the filed years
+RESOLVED_CLAIM_SHARE_OF_EQUITY = 0.50  # a claim against the company settled or decided in the last year, half of equity
 
 Severity = Literal["high", "medium", "low"]
 SEVERITY_ORDER: dict[str, int] = {"high": 0, "medium": 1, "low": 2}
@@ -284,6 +288,50 @@ def _flags(profile: dict[str, Any], fin: dict[str, Any], lit: dict[str, Any], pe
     return sorted(flags, key=lambda f: SEVERITY_ORDER[f.severity])
 
 
+def _trend_flags(fin: dict[str, Any], lit: dict[str, Any]) -> list[Flag]:
+    """Flags about the direction of travel across years, and litigation patterns, rather than the latest year alone."""
+    flags: list[Flag] = []
+    years = fin["years"]
+    if len(years) >= 2:
+        first, latest = years[0], years[-1]
+        span = f"FY{first['financialYear']} to FY{latest['financialYear']}"
+        p0, p1 = first["profitAfterTax"], latest["profitAfterTax"]
+        if 0 < p1 <= p0 * (1 - PROFIT_DROP_MIN):
+            flags.append(Flag("profit_decline", "medium", f"Profit after tax fell from {money(p0)} to {money(p1)}, {span}."))
+        e0, e1 = first["totalEquity"], latest["totalEquity"]
+        if 0 < e1 <= e0 * (1 - EQUITY_DROP_MIN):
+            text = f"Equity fell {pct(1 - e1 / e0)}, from {money(e0)} to {money(e1)}, {span}."
+            flags.append(Flag("equity_erosion", "medium", text))
+        losses = [r for r in years[:-1] if r["profitAfterTax"] < 0]
+        if p1 > 0 and losses:
+            before = ", ".join(f"FY{r['financialYear']} ({money(-r['profitAfterTax'])})" for r in losses)
+            back = f"Back in profit in FY{latest['financialYear']} ({money(p1)})"
+            flags.append(
+                Flag("recovered_from_losses", "medium", f"{back} after losses in {before}: one year is a short record.")
+            )
+
+    petitions = lit["windingUpAgainst"]
+    if len(petitions) >= 2:
+        filed = ", ".join(f"{c['filedOn'][:4]} ({c['status'].lower()})" for c in petitions)
+        text = f"{len(petitions)} winding-up petitions against the company ({filed}): creditors keep trying to wind it up."
+        flags.append(Flag("repeated_winding_up_petitions", "high", text))
+
+    equity = fin["latest"]["totalEquity"] if years else None
+    outcome = {"Settled": "was settled", "Judgment entered": "ended in judgment"}
+    for case in lit["cases"]:
+        resolved = case["role"] == "defendant" and case["status"] in outcome
+        if resolved and equity and equity > 0 and months_before_as_of(case["filedOn"]) < 12:
+            share = case["claimAmount"] / equity
+            if share >= RESOLVED_CLAIM_SHARE_OF_EQUITY:
+                text = (
+                    f"A {money(case['claimAmount'])} {case['caseType'].lower()} claim against the company, filed "
+                    f"{case['filedOn']}, {outcome[case['status']]}: {times(share)} its latest equity. The terms aren't "
+                    "in the record and come after the latest accounts."
+                )
+                flags.append(Flag("large_recent_claim", "medium", text))
+    return flags
+
+
 def _strengths(fin: dict[str, Any], lit: dict[str, Any]) -> list[str]:
     if not fin["years"]:
         return []
@@ -313,13 +361,17 @@ def concern_level(flags: list[Flag]) -> str:
     return "No major concerns found"
 
 
-def build_fact_sheet(company: Company) -> dict[str, Any]:
+def build_fact_sheet(company: Company, *, extended: bool = False) -> dict[str, Any]:
+    """`extended` adds the v2 trend and litigation-pattern flags; v1 keeps the original rules so its runs stay valid."""
     profile = company["profile"]
     fin = _financials(company)
     lit = _litigation(company, fin["latest"]["totalEquity"] if fin["years"] else None)
     people = _people(company)
     flags = _flags(profile, fin, lit, people)
+    if extended:
+        flags = sorted(flags + _trend_flags(fin, lit), key=lambda f: SEVERITY_ORDER[f.severity])
     return {
+        "extended": extended,
         "registrationNumber": company["registrationNumber"],
         "profile": profile,
         "ageYears": (AS_OF - date.fromisoformat(profile["incorporationDate"])).days // 365,

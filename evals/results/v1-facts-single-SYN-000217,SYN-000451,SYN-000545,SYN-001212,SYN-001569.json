@@ -1,0 +1,147 @@
+[
+  {
+    "registration_number": "SYN-000217",
+    "words": 139,
+    "numbers": 21,
+    "unsupported": [
+      "FY22024"
+    ],
+    "flags_expected": [
+      "audit_opinion"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [
+      "audit_opinion"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "High concern",
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  },
+  {
+    "registration_number": "SYN-000451",
+    "words": 223,
+    "numbers": 43,
+    "unsupported": [],
+    "flags_expected": [
+      "negative_equity",
+      "loss_streak",
+      "negative_operating_cash_flow",
+      "weak_interest_cover",
+      "weak_debt_service",
+      "weak_liquidity"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [
+      "negative_equity",
+      "loss_streak"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 2,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "High concern",
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  },
+  {
+    "registration_number": "SYN-000545",
+    "words": 271,
+    "numbers": 48,
+    "unsupported": [],
+    "flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open",
+      "audit_opinion",
+      "pending_claims_against",
+      "repeated_winding_up_petitions"
+    ],
+    "flags_missed": [
+      "repeated_winding_up_petitions"
+    ],
+    "high_flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open",
+      "audit_opinion",
+      "pending_claims_against",
+      "repeated_winding_up_petitions"
+    ],
+    "high_flags_missed": [
+      "repeated_winding_up_petitions"
+    ],
+    "gold_must": 3,
+    "gold_must_missed": [],
+    "gold_should": 2,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "High concern",
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  },
+  {
+    "registration_number": "SYN-001212",
+    "words": 249,
+    "numbers": 45,
+    "unsupported": [],
+    "flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open",
+      "repeated_winding_up_petitions",
+      "weak_debt_service",
+      "revenue_drop",
+      "pending_claims_against",
+      "judgments_against",
+      "profit_decline"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open",
+      "repeated_winding_up_petitions"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 2,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "High concern",
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  },
+  {
+    "registration_number": "SYN-001569",
+    "words": 165,
+    "numbers": 29,
+    "unsupported": [],
+    "flags_expected": [
+      "audit_opinion",
+      "weak_debt_service"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [
+      "audit_opinion"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "High concern",
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  }
+]

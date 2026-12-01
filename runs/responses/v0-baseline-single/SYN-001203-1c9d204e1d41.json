@@ -1,0 +1,20 @@
+{
+  "tag": "v0-baseline/SYN-001203",
+  "request": {
+    "model": "gemini-2.5-flash",
+    "system": "You summarise company records for a team that vets companies before picking them as suppliers or project partners. Write a short summary in Markdown that helps them decide whether the company is worth a closer look.",
+    "prompt": "Company record (JSON), as of 31 December 2025:\n\n{\"registrationNumber\": \"SYN-001203\", \"profile\": {\"companyName\": \"Pacific Seri Freight Sdn. Bhd.\", \"status\": \"Active\", \"companyType\": \"Private limited company\", \"incorporationDate\": \"2007-06-08\", \"industry\": \"Logistics\", \"state\": \"Selangor\", \"natureOfBusiness\": \"Cold chain transport and storage of frozen goods\", \"shareCapital\": 5000000, \"formerNames\": []}, \"relationships\": {\"directors\": [{\"name\": \"Director 1\", \"designation\": \"Managing Director\", \"appointedOn\": \"2010-12-12\"}, {\"name\": \"Director 2\", \"designation\": \"Director\", \"appointedOn\": \"2018-06-21\"}], \"shareholders\": [{\"type\": \"company\", \"name\": \"Gemilang Holdings Sdn. Bhd.\", \"registrationNumber\": \"SYN-008766\", \"incorporatedIn\": \"Malaysia\", \"percentage\": 70.0}, {\"type\": \"individual\", \"name\": \"Director 2\", \"percentage\": 19.45}, {\"type\": \"individual\", \"name\": \"Director 1\", \"percentage\": 10.55}]}, \"financials\": {\"years\": []}, \"litigation\": {\"cases\": [{\"caseNumber\": \"CASE-2023-0273\", \"role\": \"plaintiff\", \"caseType\": \"Breach of contract\", \"court\": \"Magistrates' Court (Selangor)\", \"filedOn\": \"2023-09-24\", \"status\": \"Settled\", \"claimAmount\": 22500.0}]}}",
+    "temperature": 0.2,
+    "thinkingBudget": 0
+  },
+  "text": "## Company Summary: Pacific Seri Freight Sdn. Bhd.\n\n**Registration Number:** SYN-001203\n**Status:** Active\n**Company Type:** Private limited company\n**Incorporation Date:** 2007-06-08 (18 years in operation)\n**Industry:** Logistics\n**Nature of Business:** Cold chain transport and storage of frozen goods\n**Share Capital:** MYR 5,000,000\n\n**Key Highlights:**\n\n*   **Established and Experienced:** Operating for 18 years, indicating a stable presence in the logistics sector.\n*   **Specialized Niche:** Focus on cold chain transport and storage of frozen goods suggests expertise in a specific, critical area of logistics.\n*   **Shareholder Structure:** Majority shareholder is Gemilang Holdings Sdn. Bhd. (70%), with the two directors holding the remaining shares (Director 2: 19.45%, Director 1: 10.55%). This indicates a concentrated ownership structure.\n*   **Litigation:** One settled case as a plaintiff for breach of contract (MYR 22,500 claim) in 2023. The \"Settled\" status is positive, but the details of the settlement are not provided.\n\n**Red Flags/Areas for Further Investigation:**\n\n*   **No Financial Data:** The absence of financial records is a significant gap and makes it impossible to assess the company's financial health, profitability, or stability. This is the primary area requiring immediate attention.\n*   **Litigation Details:** While the case was settled, understanding the specifics of the breach of contract and the terms of the settlement could provide insight into potential operational risks or past disputes.\n\n**Recommendation:**\n\n**Worth a closer look, but with significant caveats.** The company's long operational history and specialized niche are positive. However, the **complete lack of financial data is a critical missing piece of information.** A deeper dive should **prioritize obtaining and analyzing financial statements** to assess solvency, profitability, and overall financial stability. Further investigation into the settled litigation case would also be beneficial.",
+  "finishReason": "FinishReason.STOP",
+  "usage": {
+    "promptTokens": 437,
+    "outputTokens": 446,
+    "thinkingTokens": null,
+    "totalTokens": 883
+  },
+  "modelVersion": "gemini-2.5-flash",
+  "createdAt": "2026-11-27T08:41:59+00:00"
+}

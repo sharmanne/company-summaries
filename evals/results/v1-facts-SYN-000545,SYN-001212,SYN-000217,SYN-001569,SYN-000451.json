@@ -1,0 +1,31 @@
+[
+  {
+    "registration_number": "SYN-001212",
+    "words": 249,
+    "numbers": 39,
+    "unsupported": [],
+    "flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open",
+      "weak_debt_service",
+      "revenue_drop",
+      "pending_claims_against",
+      "judgments_against"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 2,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "High concern",
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  }
+]

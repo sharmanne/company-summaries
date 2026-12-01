@@ -1,0 +1,73 @@
+[
+  {
+    "registration_number": "SYN-001085",
+    "words": 126,
+    "numbers": 17,
+    "unsupported": [],
+    "flags_expected": [],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [
+      "no major red flags"
+    ],
+    "gold_should": 1,
+    "gold_should_missed": [
+      "two directors appointed in 2025"
+    ],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": "No major concerns found"
+  },
+  {
+    "registration_number": "SYN-001199",
+    "words": 149,
+    "numbers": 21,
+    "unsupported": [],
+    "flags_expected": [
+      "recovered_from_losses"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 3,
+    "gold_should_missed": [
+      "latest accounts are to March 2024"
+    ],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": "Some concerns"
+  },
+  {
+    "registration_number": "SYN-001253",
+    "words": 131,
+    "numbers": 26,
+    "unsupported": [],
+    "flags_expected": [
+      "missing_years"
+    ],
+    "flags_missed": [
+      "missing_years"
+    ],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [
+      "no FY2023 accounts"
+    ],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": "Some concerns"
+  }
+]

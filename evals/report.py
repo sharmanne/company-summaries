@@ -22,8 +22,11 @@ def _rate(hit: int, total: int) -> str:
 
 def score(version: str, regs: list[str]) -> list[Result]:
     companies, summaries = companies_by_id(), read_summaries(version)
-    templated = VERSIONS[version].templated if version in VERSIONS else False
-    return [check(companies[reg], summaries[reg], templated=templated) for reg in regs if reg in summaries]
+    spec = VERSIONS.get(version)
+    headings, extended = (spec.headings, spec.extended_rules) if spec else ((), False)
+    return [
+        check(companies[reg], summaries[reg], headings=headings, extended_rules=extended) for reg in regs if reg in summaries
+    ]
 
 
 def metrics(results: list[Result]) -> dict[str, str]:

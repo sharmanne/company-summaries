@@ -1,0 +1,308 @@
+[
+  {
+    "registration_number": "SYN-000148",
+    "words": 281,
+    "numbers": 30,
+    "unsupported": [],
+    "flags_expected": [
+      "loss_streak",
+      "negative_operating_cash_flow",
+      "weak_interest_cover",
+      "weak_debt_service",
+      "weak_liquidity",
+      "equity_erosion"
+    ],
+    "flags_missed": [
+      "loss_streak",
+      "weak_debt_service",
+      "equity_erosion"
+    ],
+    "high_flags_expected": [
+      "loss_streak"
+    ],
+    "high_flags_missed": [
+      "loss_streak"
+    ],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": null
+  },
+  {
+    "registration_number": "SYN-000381",
+    "words": 100,
+    "numbers": 10,
+    "unsupported": [],
+    "flags_expected": [],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": null
+  },
+  {
+    "registration_number": "SYN-000674",
+    "words": 234,
+    "numbers": 28,
+    "unsupported": [],
+    "flags_expected": [],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": null
+  },
+  {
+    "registration_number": "SYN-000923",
+    "words": 141,
+    "numbers": 20,
+    "unsupported": [],
+    "flags_expected": [
+      "weak_interest_cover",
+      "weak_debt_service",
+      "revenue_drop",
+      "profit_decline"
+    ],
+    "flags_missed": [
+      "weak_interest_cover"
+    ],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": null
+  },
+  {
+    "registration_number": "SYN-001070",
+    "words": 144,
+    "numbers": 21,
+    "unsupported": [],
+    "flags_expected": [],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": null
+  },
+  {
+    "registration_number": "SYN-001085",
+    "words": 126,
+    "numbers": 17,
+    "unsupported": [],
+    "flags_expected": [],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [
+      "no major red flags"
+    ],
+    "gold_should": 1,
+    "gold_should_missed": [
+      "two directors appointed in 2025"
+    ],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": "No major concerns found"
+  },
+  {
+    "registration_number": "SYN-001102",
+    "words": 125,
+    "numbers": 17,
+    "unsupported": [],
+    "flags_expected": [],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": null
+  },
+  {
+    "registration_number": "SYN-001199",
+    "words": 149,
+    "numbers": 21,
+    "unsupported": [],
+    "flags_expected": [
+      "recovered_from_losses"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 3,
+    "gold_should_missed": [
+      "latest accounts are to March 2024"
+    ],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": "Some concerns"
+  },
+  {
+    "registration_number": "SYN-001253",
+    "words": 131,
+    "numbers": 26,
+    "unsupported": [],
+    "flags_expected": [
+      "missing_years"
+    ],
+    "flags_missed": [
+      "missing_years"
+    ],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [
+      "no FY2023 accounts"
+    ],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": "Some concerns"
+  },
+  {
+    "registration_number": "SYN-001294",
+    "words": 136,
+    "numbers": 17,
+    "unsupported": [],
+    "flags_expected": [
+      "loss_latest",
+      "negative_operating_cash_flow",
+      "weak_interest_cover",
+      "weak_debt_service"
+    ],
+    "flags_missed": [
+      "weak_interest_cover",
+      "weak_debt_service"
+    ],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": null
+  },
+  {
+    "registration_number": "SYN-001298",
+    "words": 147,
+    "numbers": 16,
+    "unsupported": [],
+    "flags_expected": [
+      "loss_latest",
+      "negative_operating_cash_flow",
+      "weak_interest_cover",
+      "weak_debt_service"
+    ],
+    "flags_missed": [
+      "weak_interest_cover",
+      "weak_debt_service"
+    ],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": null
+  },
+  {
+    "registration_number": "SYN-001355",
+    "words": 144,
+    "numbers": 19,
+    "unsupported": [],
+    "flags_expected": [
+      "revenue_drop",
+      "profit_decline"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": null
+  },
+  {
+    "registration_number": "SYN-001455",
+    "words": 142,
+    "numbers": 22,
+    "unsupported": [],
+    "flags_expected": [
+      "weak_debt_service"
+    ],
+    "flags_missed": [
+      "weak_debt_service"
+    ],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 0,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": null
+  }
+]

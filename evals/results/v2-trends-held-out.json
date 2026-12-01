@@ -1,0 +1,218 @@
+[
+  {
+    "registration_number": "SYN-000510",
+    "words": 103,
+    "numbers": 13,
+    "unsupported": [],
+    "flags_expected": [
+      "revenue_drop",
+      "profit_decline"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 2,
+    "gold_should_missed": [
+      "96.87% owner joined the board in Aug 2025"
+    ],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "Some concerns",
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": "Some concerns"
+  },
+  {
+    "registration_number": "SYN-000511",
+    "words": 113,
+    "numbers": 15,
+    "unsupported": [],
+    "flags_expected": [
+      "weak_interest_cover",
+      "revenue_drop",
+      "profit_decline"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "Some concerns",
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": "Some concerns"
+  },
+  {
+    "registration_number": "SYN-001085",
+    "words": 88,
+    "numbers": 7,
+    "unsupported": [],
+    "flags_expected": [],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "No major concerns found",
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": "No major concerns found"
+  },
+  {
+    "registration_number": "SYN-001199",
+    "words": 128,
+    "numbers": 15,
+    "unsupported": [],
+    "flags_expected": [
+      "recovered_from_losses"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 3,
+    "gold_should_missed": [
+      "liabilities 2.68x equity and rising"
+    ],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "Some concerns",
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": "Some concerns"
+  },
+  {
+    "registration_number": "SYN-001253",
+    "words": 83,
+    "numbers": 9,
+    "unsupported": [],
+    "flags_expected": [
+      "missing_years"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "Some concerns",
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": "Some concerns"
+  },
+  {
+    "registration_number": "SYN-001529",
+    "words": 103,
+    "numbers": 12,
+    "unsupported": [],
+    "flags_expected": [
+      "recovered_from_losses"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "Some concerns",
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": "Some concerns"
+  },
+  {
+    "registration_number": "SYN-001560",
+    "words": 130,
+    "numbers": 17,
+    "unsupported": [],
+    "flags_expected": [
+      "loss_latest",
+      "negative_operating_cash_flow",
+      "weak_interest_cover",
+      "weak_debt_service"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 2,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "Some concerns",
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": "Some concerns"
+  },
+  {
+    "registration_number": "SYN-001645",
+    "words": 87,
+    "numbers": 3,
+    "unsupported": [],
+    "flags_expected": [],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 1,
+    "gold_should_missed": [
+      "revenue and profit growing"
+    ],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "No major concerns found",
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": "No major concerns found"
+  },
+  {
+    "registration_number": "SYN-001894",
+    "words": 100,
+    "numbers": 4,
+    "unsupported": [],
+    "flags_expected": [],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "No major concerns found",
+    "triage_expected_rules": "No major concerns found",
+    "triage_expected_gold": "No major concerns found"
+  },
+  {
+    "registration_number": "SYN-001970",
+    "words": 96,
+    "numbers": 8,
+    "unsupported": [],
+    "flags_expected": [
+      "missing_years"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 0,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": true,
+    "triage": "Some concerns",
+    "triage_expected_rules": "Some concerns",
+    "triage_expected_gold": "Some concerns"
+  }
+]

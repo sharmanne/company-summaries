@@ -1,0 +1,151 @@
+[
+  {
+    "registration_number": "SYN-000545",
+    "words": 378,
+    "numbers": 31,
+    "unsupported": [
+      "-64%",
+      "31",
+      "31,",
+      "60",
+      "9",
+      "0.59"
+    ],
+    "flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open",
+      "audit_opinion",
+      "pending_claims_against"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open",
+      "audit_opinion",
+      "pending_claims_against"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 3,
+    "gold_must_missed": [],
+    "gold_should": 2,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  },
+  {
+    "registration_number": "SYN-001212",
+    "words": 345,
+    "numbers": 30,
+    "unsupported": [
+      "17,"
+    ],
+    "flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open",
+      "weak_debt_service",
+      "revenue_drop",
+      "pending_claims_against",
+      "judgments_against"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [
+      "status_not_active",
+      "winding_up_petition_open"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 2,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  },
+  {
+    "registration_number": "SYN-000217",
+    "words": 324,
+    "numbers": 31,
+    "unsupported": [
+      "2.98"
+    ],
+    "flags_expected": [
+      "audit_opinion"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [
+      "audit_opinion"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  },
+  {
+    "registration_number": "SYN-001569",
+    "words": 458,
+    "numbers": 24,
+    "unsupported": [
+      "30"
+    ],
+    "flags_expected": [
+      "audit_opinion",
+      "weak_debt_service"
+    ],
+    "flags_missed": [],
+    "high_flags_expected": [
+      "audit_opinion"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 1,
+    "gold_must_missed": [],
+    "gold_should": 1,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  },
+  {
+    "registration_number": "SYN-000451",
+    "words": 460,
+    "numbers": 19,
+    "unsupported": [],
+    "flags_expected": [
+      "negative_equity",
+      "loss_streak",
+      "negative_operating_cash_flow",
+      "weak_interest_cover",
+      "weak_debt_service",
+      "weak_liquidity"
+    ],
+    "flags_missed": [
+      "weak_debt_service"
+    ],
+    "high_flags_expected": [
+      "negative_equity",
+      "loss_streak"
+    ],
+    "high_flags_missed": [],
+    "gold_must": 2,
+    "gold_must_missed": [],
+    "gold_should": 2,
+    "gold_should_missed": [],
+    "contradictions": [],
+    "layout_ok": null,
+    "triage": null,
+    "triage_expected_rules": "High concern",
+    "triage_expected_gold": "High concern"
+  }
+]
